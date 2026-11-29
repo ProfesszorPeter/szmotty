@@ -4,13 +4,15 @@ A zenekar statikus weboldala a `Weblap terv.pdf` alapján. A nyitókép és a lo
 
 ## Helyi előnézet
 
-A projekt mappájában futtasd:
+Docker és Docker Compose szükséges. A projekt mappájában futtasd:
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+docker compose up --build
 ```
 
 Nyisd meg a böngészőben a `http://127.0.0.1:8000` címet. A YouTube-lejátszókhoz internetkapcsolat szükséges.
+
+Az Nginx a konténerbe másolt fájlokat szolgálja ki. A weboldal módosítása után futtasd újra a fenti parancsot.
 
 ## Forrásfájlok
 
