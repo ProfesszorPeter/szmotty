@@ -77,6 +77,11 @@ p, figure, h1 {
     height: var(--menu-height);
     padding: clamp(0.75rem, 3.5vh, 2rem) 1rem 0.5rem;
     background: rgb(26 48 60 / 80%);
+    transition: transform 250ms ease;
+}
+
+.site-header.is-hidden:not(:has(:focus-visible)) {
+    transform: translateY(-100%);
 }
 
 .menu {
@@ -303,6 +308,12 @@ p, figure, h1 {
 
     .contact {
         background-position: 68% center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header {
+        transition: none;
     }
 }
 
