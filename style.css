@@ -76,7 +76,7 @@ p, figure, h1 {
     inset-inline: 0;
     height: var(--menu-height);
     padding: clamp(0.75rem, 3.5vh, 2rem) 1rem 0.5rem;
-    background: #1a303c;
+    background: rgb(26 48 60 / 80%);
 }
 
 .menu {
@@ -159,11 +159,24 @@ p, figure, h1 {
 
 .member p {
     max-width: 47ch;
+    font-size: 1.1em;
 }
 
 .member img {
     width: min(100%, 24rem);
     justify-self: center;
+}
+
+.home-about .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+}
+
+.home-about .member {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+.home-about .intro img {
+    width: min(100%, 23rem);
 }
 
 /* Galéria, élő felvételek és elérhetőségek. */
@@ -269,13 +282,19 @@ p, figure, h1 {
     }
 
     .intro,
-    .member {
+    .member,
+    .home-about .intro {
         grid-template-columns: 1fr;
         min-height: auto;
     }
 
-    .member img {
+    .member img,
+    .home-about .intro img {
         width: min(82%, 21rem);
+    }
+
+    .member img {
+        grid-row: 1;
     }
 
     .gallery-grid {
