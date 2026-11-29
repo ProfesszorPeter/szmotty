@@ -14,6 +14,7 @@
     --active-blue: #B76E66;
     --menu-height: 5.25rem;
     --page-padding: clamp(1.25rem, 6vw, 6rem);
+    scroll-padding-top: var(--menu-height);
 }
 
 * {
@@ -69,13 +70,13 @@ p, figure, h1 {
 
 /* A menü görgetés közben is elérhető marad. */
 .site-header {
-    position: sticky;
+    position: fixed;
     z-index: 1;
     top: 0;
+    inset-inline: 0;
     height: var(--menu-height);
-    margin-bottom: calc(-1 * var(--menu-height));
     padding: clamp(0.75rem, 3.5vh, 2rem) 1rem 0.5rem;
-    pointer-events: none;
+    background: #1a303c;
 }
 
 .menu {
@@ -98,7 +99,6 @@ p, figure, h1 {
     font-size: clamp(0.875rem, 1.7vw, 1.375rem);
     line-height: 1.15;
     white-space: nowrap;
-    pointer-events: auto;
 }
 
 .menu a:hover,
