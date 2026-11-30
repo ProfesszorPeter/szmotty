@@ -28,6 +28,12 @@ body {
     font: 300 clamp(1rem, 1.65vw, 1.375rem)/1.42 "Elegant Typewriter", "Courier New", monospace;
 }
 
+.home {
+    --hero-bottom: #4d7183;
+    --home-bottom: #214a5a;
+    background: linear-gradient(to bottom, var(--hero-bottom) 100svh, var(--home-bottom));
+}
+
 a {
     color: inherit;
     text-underline-offset: 0.16em;
@@ -76,7 +82,12 @@ p, figure, h1 {
     inset-inline: 0;
     height: var(--menu-height);
     padding: clamp(0.75rem, 3.5vh, 2rem) 1rem 0.5rem;
-    background: #1a303c;
+    background: rgb(26 48 60 / 80%);
+    transition: transform 250ms ease;
+}
+
+.site-header.is-hidden:not(:has(:focus-visible)) {
+    transform: translateY(-100%);
 }
 
 .menu {
@@ -112,7 +123,9 @@ p, figure, h1 {
 }
 
 .hero {
-    background: #316e9d url("assets/images/nyitokep.webp") center / cover no-repeat;
+    background:
+        linear-gradient(to bottom, transparent 82%, var(--hero-bottom)),
+        #316e9d url("assets/images/nyitokep.webp") center / cover no-repeat;
 }
 
 .hero h1 {
@@ -159,11 +172,24 @@ p, figure, h1 {
 
 .member p {
     max-width: 47ch;
+    font-size: 1.1em;
 }
 
 .member img {
     width: min(100%, 24rem);
     justify-self: center;
+}
+
+.home-about .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+}
+
+.home-about .member {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+.home-about .intro img {
+    width: min(100%, 23rem);
 }
 
 /* Galéria, élő felvételek és elérhetőségek. */
@@ -244,11 +270,16 @@ p, figure, h1 {
 }
 
 @media (max-width: 44rem) {
+    .home {
+        --hero-bottom: #1b4a5d;
+        --home-bottom: #2e5767;
+    }
+
     .hero {
         position: relative;
         isolation: isolate;
         overflow: hidden;
-        background: linear-gradient(#1c5982 25%, #244654 75%);
+        background: linear-gradient(#1c5982 25%, var(--hero-bottom));
     }
 
     .hero::before {
@@ -263,19 +294,34 @@ p, figure, h1 {
         content: "";
     }
 
+    .hero::after {
+        position: absolute;
+        z-index: -1;
+        inset: auto 0 0;
+        height: 18%;
+        background: linear-gradient(transparent, var(--hero-bottom));
+        content: "";
+    }
+
     .hero h1 {
         width: min(78vw, 26rem);
         margin-top: clamp(0.75rem, 5vh, 3rem);
     }
 
     .intro,
-    .member {
+    .member,
+    .home-about .intro {
         grid-template-columns: 1fr;
         min-height: auto;
     }
 
-    .member img {
+    .member img,
+    .home-about .intro img {
         width: min(82%, 21rem);
+    }
+
+    .member img {
+        grid-row: 1;
     }
 
     .gallery-grid {
@@ -284,6 +330,12 @@ p, figure, h1 {
 
     .contact {
         background-position: 68% center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header {
+        transition: none;
     }
 }
 
