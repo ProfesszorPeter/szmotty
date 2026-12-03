@@ -4,5 +4,6 @@
 !*.html
 !style.css
 !menu.js
+!gallery.js
 !assets/
 !assets/**

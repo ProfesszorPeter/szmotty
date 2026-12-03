@@ -7,6 +7,7 @@
     <title>Galéria | Szmötty</title>
     <link rel="stylesheet" href="style.css">
     <script src="menu.js" defer></script>
+    <script src="gallery.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#tartalom">Ugrás a tartalomra</a>
@@ -112,5 +113,14 @@
             </div>
         </section>
     </main>
+    <dialog class="gallery-viewer" aria-label="Képnézegető">
+        <form method="dialog" class="gallery-viewer-close">
+            <button type="submit" aria-label="Bezárás" autofocus>×</button>
+        </form>
+        <button type="button" class="gallery-viewer-previous" aria-label="Előző kép">‹</button>
+        <img class="gallery-viewer-image" alt="">
+        <button type="button" class="gallery-viewer-next" aria-label="Következő kép">›</button>
+        <span class="gallery-viewer-position" aria-live="polite"></span>
+    </dialog>
 </body>
 </html>
